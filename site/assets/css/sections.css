@@ -153,3 +153,4 @@
   .events__cta,.events__cta .btn{width:100%}
 }
 @media (prefers-reduced-motion:reduce){.gallery__item img,.menu__tab,.faq summary::after{transition:none}}
+.footer__credit{font-size:13px!important;opacity:.8}.footer__credit a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}.footer__credit a:hover{color:var(--zz-aqua);border-color:var(--zz-aqua)}

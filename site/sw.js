@@ -1,6 +1,6 @@
 /* Zam-Zam PWA service worker: app shell offline, network-first for pages,
    never caches API/database calls or admin. */
-const V = "zz-v1";
+const V = "zz-v2";
 const SHELL = ["./", "index.html", "assets/css/tokens.css", "assets/css/core.css", "assets/css/sections.css",
   "assets/js/config.js", "assets/js/i18n.js", "assets/js/hero.js", "assets/js/sections.js",
   "assets/img/favicon.svg", "assets/img/interior-1-sm.webp", "assets/svg/ornament-tl.svg", "offline.html"];
