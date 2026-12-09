@@ -1,0 +1,68 @@
+name: Visual QA (reference match)
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "tools/**", ".github/workflows/visual-qa.yml"]
+  pull_request:
+    paths: ["site/**", "tools/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: visual-qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  visual-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
+      - name: Install Python deps
+        run: pip install -r tools/requirements.txt
+      - name: Serve site
+        run: |
+          cd site && python -m http.server 8080 --bind 127.0.0.1 >/tmp/server.log 2>&1 &
+          sleep 2
+      - name: Pixel comparison vs approved reference (1536x864)
+        env:
+          CHROME: /usr/bin/google-chrome
+        run: |
+          mkdir -p qa/out
+          python tools/compare.py qa/out/desktop | tee qa/out/metrics.txt
+          python tools/bbox.py qa/out/desktop-site.png | tee qa/out/positions.txt
+      - name: Breakpoints 320–1920 (no horizontal overflow)
+        env:
+          CHROME: /usr/bin/google-chrome
+        run: |
+          python tools/responsive.py qa/out/breakpoints | tee qa/out/breakpoints.txt
+          ! grep -q "overflow=YES" qa/out/breakpoints.txt
+      - name: Functional checks
+        env:
+          CHROME: /usr/bin/google-chrome
+        run: |
+          python tools/functional.py | tee qa/out/functional.txt
+          ! grep -q "^FAIL" qa/out/functional.txt
+      - name: Fail if whole-frame match drops below baseline
+        run: |
+          python - <<'PY'
+          import json
+          m = json.load(open('qa/out/desktop-metrics.json'))['Whole frame']
+          print(m)
+          assert m['ssim'] >= 92.0, f"SSIM {m['ssim']} < 92.0 baseline"
+          assert m['pixelsDeltaE<10_%'] >= 95.0, f"close pixels {m['pixelsDeltaE<10_%']} < 95.0"
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-qa
+          path: qa/out
+          retention-days: 14

@@ -1,0 +1,7 @@
+work/
+node_modules/
+__pycache__/
+qa/out/
+.env
+.env.*
+.DS_Store
