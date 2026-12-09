@@ -8,7 +8,7 @@
   const langRoot = document.querySelector(".lang");
   const langBtn = langRoot.querySelector(".lang__btn");
   const langItems = [...langRoot.querySelectorAll("[data-lang]")];
-  let currentLang = "uz";
+  let currentLang = "uz"; window.ZZ_LANG = "uz";
 
   function applyLang(code) {
     const t = dict[code]; if (!t) return;
@@ -23,6 +23,8 @@
     langRoot.querySelector("[data-lang-current]").textContent = code.toUpperCase();
     langItems.forEach(b => b.setAttribute("aria-checked", String(b.dataset.lang === code)));
     try { localStorage.setItem("zz-lang", code); } catch (e) {}
+    window.ZZ_LANG = code;
+    document.dispatchEvent(new CustomEvent("zz:lang", { detail: code }));
   }
   function setMenu(open) { langRoot.dataset.open = String(open); langBtn.setAttribute("aria-expanded", String(open)); }
   langBtn.addEventListener("click", () => {
