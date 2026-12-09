@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menyu · Zam-Zam Restaurant</title>
+<meta name="theme-color" content="#078BA8">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" href="../assets/fonts/noto-serif-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/cabin-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../menu-demo/menu-demo.css?v=6">
+</head>
+<body>
+<div class="demo-flag" role="note"><b>NAMUNA</b> · Taom nomlari, narxlar va rasmlar vaqtinchalik — haqiqiy menyu emas</div>
+
+<!-- Full-screen menu -->
+<section class="menu" id="menu" aria-labelledby="menu-title" hidden>
+  <header class="menu__bar">
+    <div class="menu__brand">
+      <img src="../assets/img/favicon.svg" alt="" width="34" height="34">
+      <div><span class="menu__brand-name">ZAM-ZAM</span><span class="menu__brand-sub">MENYU</span></div>
+    </div>
+    <label class="menu__search">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m14 14 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="search" placeholder="Taom qidirish…" aria-label="Taom qidirish" data-search>
+    </label>
+    <button class="icon-btn" type="button" aria-label="Menyuni yopish" data-close-menu>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </header>
+
+  <div class="menu__scroll" data-scroll>
+    <section class="chef" aria-labelledby="chef-h">
+      <div class="chef__head">
+        <p class="kicker">Oshpaz tavsiya qiladi</p>
+        <h2 id="menu-title" class="chef__title">Bugungi eng mazali taomlar</h2>
+      </div>
+      <div class="chef__rail" data-chef></div>
+      <div class="chef__dots" data-chef-dots aria-hidden="true"></div>
+    </section>
+
+    <nav class="tabs" aria-label="Taom turlari" data-tabs></nav>
+
+    <div class="sections" data-sections></div>
+    <p class="empty" data-empty hidden>Hech narsa topilmadi.</p>
+
+    <footer class="credits">
+      <p><b>Bu namuna.</b> Taomlar, narxlar va rasmlar vaqtinchalik. Haqiqiy taom rasmlari va narxlari egasidan olinadi.</p>
+      <details>
+        <summary>Rasmlar mualliflari (Unsplash)</summary>
+        <ul data-credits></ul>
+      </details>
+    </footer>
+  </div>
+</section>
+
+<!-- Dish detail: bottom sheet on phone, centred card on desktop -->
+<div class="sheet" data-sheet hidden>
+  <div class="sheet__backdrop" data-close-sheet></div>
+  <article class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="sheet-name" data-panel>
+    <div class="sheet__grip" data-grip aria-hidden="true"><span></span></div>
+    <button class="icon-btn sheet__close" type="button" aria-label="Yopish" data-close-sheet>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="sheet__media"><img alt="" data-s-img><span class="sheet__credit" data-s-credit></span></div>
+    <div class="sheet__body">
+      <div class="sheet__tags" data-s-tags></div>
+      <h3 id="sheet-name" class="sheet__name" data-s-name></h3>
+      <p class="sheet__desc" data-s-desc></p>
+      <ul class="sheet__facts" data-s-facts></ul>
+      <h4 class="sheet__h">Tarkibi</h4>
+      <ul class="sheet__ing" data-s-ing></ul>
+    </div>
+    <div class="sheet__cta">
+      <div class="sheet__price"><span data-s-price></span><small data-s-unit></small></div>
+      <a class="btn btn--primary sheet__book" href="../#reservation" data-s-book>Stol band qilish</a>
+    </div>
+  </article>
+</div>
+
+<script src="../menu-demo/data.js?v=6"></script>
+<script src="../menu-demo/menu-demo.js?v=6"></script>
+</body>
+</html>

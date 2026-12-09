@@ -50,6 +50,7 @@ body.sheet-open .demo-flag{opacity:0}
   clip-path:circle(0% at var(--ox,50%) var(--oy,50%));transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
 .menu.is-open{clip-path:circle(150% at var(--ox,50%) var(--oy,50%))}
 .menu[hidden]{display:none}
+.menu.is-static{clip-path:none;transition:none}
 .menu__bar{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:rgba(253,253,253,.92);
   backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:3}
 .menu__brand{display:flex;align-items:center;gap:8px;flex:none}

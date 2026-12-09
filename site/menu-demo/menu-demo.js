@@ -9,6 +9,10 @@
   const srcset = d => [400, 640, 900].map(w => `${img(d, w)} ${w}w`).join(", ");
 
   const menu = $("#menu"), scroller = $("[data-scroll]");
+  // PAGE: the real /menu/ page (no demo intro). EMBED: shown inside the homepage overlay iframe.
+  const PAGE = !document.querySelector("[data-open-menu]"), EMBED = PAGE && window.parent !== window;
+  const toParent = msg => window.parent.postMessage({ zz: msg }, location.origin);
+  const leave = () => EMBED ? toParent("menu-close") : (location.href = "../");
   const star = '<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="m10 1.8 2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/></svg>';
   const plus = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 
@@ -75,7 +79,7 @@
     if (!fromPop && location.hash === "#menu") history.back();
   }
   $$("[data-open-menu]").forEach(b => b.addEventListener("click", openMenu));
-  $("[data-close-menu]").addEventListener("click", () => closeMenu());
+  $("[data-close-menu]").addEventListener("click", () => PAGE ? leave() : closeMenu());
 
   /* ---------- chef rail dots ---------- */
   const rail = $("[data-chef]"), dots = $$("[data-chef-dots] i");
@@ -155,6 +159,7 @@
   $("[data-s-book]").addEventListener("click", e => {
     // Demo: show where the button leads without leaving the page.
     e.preventDefault();
+    if (PAGE) { closeSheet(); EMBED ? toParent("reserve") : (location.href = "../#reservation"); return; }
     const a = e.currentTarget, t = a.textContent;
     a.textContent = "✓ Bron sahifasiga o‘tadi"; setTimeout(() => { a.textContent = t; }, 1600);
   });
@@ -171,15 +176,18 @@
   /* ---------- keyboard + history ---------- */
   addEventListener("keydown", e => {
     if (e.key !== "Escape") return;
-    if (!sheet.hidden) closeSheet(); else if (!menu.hidden) closeMenu();
+    if (!sheet.hidden) closeSheet(); else if (PAGE) leave(); else if (!menu.hidden) closeMenu();
   });
   addEventListener("popstate", () => {
     if (!sheet.hidden) closeSheet();
-    if (!menu.hidden && location.hash !== "#menu") closeMenu(true);
+    if (!PAGE && !menu.hidden && location.hash !== "#menu") closeMenu(true);
   });
 
   // Open straight away so the owner sees the menu immediately (animation from the button).
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches || location.hash === "#menu") {
+  if (PAGE) {
+    menu.hidden = false; menu.classList.add("is-static", "is-open"); document.body.classList.add("is-locked");
+    if (EMBED) addEventListener("message", e => { if (e.origin === location.origin && e.data && e.data.zz === "menu-reset") { if (!sheet.hidden) closeSheet(); scroller.scrollTop = 0; } if (e.origin === location.origin && e.data && e.data.zz === "open-dish" && byId[e.data.id]) openSheet(e.data.id); });
+  } else if (!matchMedia("(prefers-reduced-motion: reduce)").matches || location.hash === "#menu") {
     setTimeout(() => $("[data-open-menu]").click(), location.hash === "#menu" ? 0 : 700);
   }
 })();
