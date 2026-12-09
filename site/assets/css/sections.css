@@ -156,8 +156,19 @@ body.sheet-open{overflow:hidden}
   .locate{min-height:0;display:flex;flex-direction:column;border-radius:26px}
   .locate__map{position:relative;height:340px}
   .locate__map::after{background:linear-gradient(180deg,rgba(251,248,243,0) 70%,rgba(251,248,243,.6))}
-  .locate__card{position:relative;inset:auto;transform:none;width:auto;margin:-36px 12px 12px;padding:24px 20px}
-  .locate__actions .btn{flex:1 1 100%}
+  .locate__card{position:relative;inset:auto;transform:none;width:auto;margin:-28px 10px 10px;padding:16px 16px 14px;gap:2px;border-radius:20px}
+  .locate__card::before{left:20px;right:20px;height:3px}
+  .locate__actions .btn{flex:1 1 0}
+}
+@media (max-width:540px){
+  .locate__map{height:300px}
+  .locate__name{font-size:21px!important}
+  .locate__card .facts-list{margin:8px 0 4px;gap:7px}
+  .locate__card .facts-list li{font-size:14px;gap:9px}
+  .locate__card .facts-list svg{width:17px;height:17px}
+  .locate__actions{gap:8px;margin-top:8px}
+  .locate__actions .btn.btn--sm{min-height:40px;padding:8px 10px;font-size:13.5px;gap:6px}
+  .locate__actions .btn svg{width:15px;height:15px}
 }
 @media (prefers-reduced-motion:reduce){.locate__pulse{animation:none}.locate__map iframe{transition:none}}
 
