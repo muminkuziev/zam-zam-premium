@@ -1,6 +1,6 @@
 /* Zam-Zam PWA service worker: app shell offline, network-first for pages,
    never caches API/database calls or admin. */
-const V = "zz-v3";
+const V = "zz-v4";
 const SHELL = ["./", "index.html", "assets/css/tokens.css", "assets/css/core.css", "assets/css/sections.css",
   "assets/js/config.js", "assets/js/i18n.js", "assets/js/hero.js", "assets/js/sections.js",
   "assets/img/favicon.svg", "assets/img/interior-1-sm.webp", "assets/svg/ornament-tl.svg", "offline.html"];
@@ -14,8 +14,10 @@ self.addEventListener("fetch", e => {
       .catch(() => caches.match(r).then(m => m || caches.match("offline.html"))));
     return;
   }
-  e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => {
-    if (res.ok && /\/assets\//.test(u.pathname)) { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); }
-    return res;
-  })));
+  // CSS/JS/HTML: network first so updates arrive immediately; images/fonts: cache first.
+  const fresh = /\.(css|js|html|webmanifest)$/.test(u.pathname);
+  const put = res => { if (res.ok && /\/assets\//.test(u.pathname)) { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); } return res; };
+  e.respondWith(fresh
+    ? fetch(r).then(put).catch(() => caches.match(r))
+    : caches.match(r).then(m => m || fetch(r).then(put)));
 });
