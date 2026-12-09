@@ -68,7 +68,7 @@
     const r = ev && ev.currentTarget ? ev.currentTarget.getBoundingClientRect() : null;
     if (r) { menu.style.setProperty("--ox", `${r.left + r.width / 2}px`); menu.style.setProperty("--oy", `${r.top + r.height / 2}px`); }
     menu.hidden = false; document.body.classList.add("is-locked");
-    requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.add("is-open")));
+    void menu.offsetWidth; menu.classList.add("is-open");
     if (location.hash !== "#menu") history.pushState({ m: 1 }, "", "#menu");
   }
   function closeMenu(fromPop) {
@@ -142,7 +142,7 @@
     $(".sheet__body").scrollTop = 0;
     sheet.hidden = false; document.body.classList.add("sheet-open");
     sheet.style.setProperty("--drag", "0px");
-    requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.add("is-open")));
+    void panel.offsetWidth; sheet.classList.add("is-open");
     setTimeout(() => $(".sheet__close").focus({ preventScroll: true }), 300);
   }
   function closeSheet() {
