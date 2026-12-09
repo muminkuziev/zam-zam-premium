@@ -95,7 +95,7 @@ body.sheet-open .demo-flag{opacity:0}
 .tabs{position:sticky;top:0;z-index:2;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 18px;margin-top:10px;
   background:var(--zz-cream);box-shadow:0 8px 14px -12px rgba(18,57,77,.25)}
 .tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;
+.tab{flex:none;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;
   font-weight:600;font-size:14.5px;color:var(--zz-nav-text);cursor:pointer;white-space:nowrap;transition:background .25s,color .25s,border-color .25s,transform .2s}
 .tab:active{transform:scale(.95)}
 .tab[aria-current="true"]{background:var(--zz-navy);border-color:var(--zz-navy);color:#fff}

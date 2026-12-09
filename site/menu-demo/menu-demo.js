@@ -28,7 +28,7 @@
   $("[data-chef-dots]").innerHTML = D.chefPicks.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("");
 
   $("[data-tabs]").innerHTML = D.cats.map((c, i) =>
-    `<button class="tab rise" style="--i:${i + 3}" type="button" data-tab="${c.id}" aria-current="${i ? "false" : "true"}"><span aria-hidden="true">${c.icon}</span>${esc(c.name)}</button>`).join("");
+    `<button class="tab rise" style="--i:${i + 3}" type="button" data-tab="${c.id}" aria-current="${i ? "false" : "true"}">${esc(c.name)}</button>`).join("");
 
   $("[data-sections]").innerHTML = D.cats.map(c => {
     const list = D.dishes.filter(d => d.cat === c.id);
