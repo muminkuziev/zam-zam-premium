@@ -12,6 +12,9 @@
 <link rel="preload" as="image" fetchpriority="high" imagesrcset="assets/img/interior-1-sm.webp 564w, assets/img/interior-1-1036.webp 1036w, assets/img/interior-1.webp 1128w" imagesizes="(max-width:1099px) 138vw, 67.4vw">
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/core.css">
+<link rel="stylesheet" href="assets/css/sections.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/img/icon-192.png">
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="skip">Asosiy tarkibga o‘tish</a>
@@ -138,9 +141,174 @@
     <button type="button" role="tab" aria-selected="false" aria-label="3-slayd" tabindex="-1"></button>
   </div>
 </section>
-</main>
+
+<div class="sections">
+<!-- ============ MENU ============ -->
+<section class="sec sec--menu" id="menu" aria-labelledby="menu-h">
+  <div class="sec__inner">
+    <header class="sec__head">
+      <p class="sec__kicker" data-i18n="menu.kicker">Elektron menyu</p>
+      <h2 class="sec__title" id="menu-h" data-i18n="menu.title">Menyu</h2>
+    </header>
+    <div class="menu" data-menu>
+      <div class="menu__tabs" role="tablist" data-menu-tabs aria-label="Menyu kategoriyalari" data-i18n-attr="aria-label:menu.tabsLabel"></div>
+      <div class="menu__list" data-menu-list aria-live="polite"></div>
+      <div class="empty" data-menu-empty hidden>
+        <svg class="empty__icon" viewBox="0 0 32 36" aria-hidden="true"><g fill="currentColor"><path d="M3 2h2.2v10.5h2V2h2.3v10.5h2V2h2.2v13c0 2.6-1.7 4.5-4 5.1V34h-3.9V20.1C3.5 19.5 1.9 17.6 1.9 15V2z" transform="translate(-1)"/><path d="M24.6 1.5c3.6 0 6.2 4.6 6.2 10.3 0 4.6-1.7 8.2-4.2 9.4V34h-4V21.2c-2.5-1.2-4.2-4.8-4.2-9.4 0-5.7 2.6-10.3 6.2-10.3z"/></g></svg>
+        <p class="empty__title" data-i18n="menu.emptyTitle">Menyu tayyorlanmoqda</p>
+        <p class="empty__text" data-i18n="menu.emptyText">Taomlar va narxlar restoran tomonidan tasdiqlangandan keyin shu yerda chiqadi. Hozircha telefon orqali so‘rang.</p>
+        <a class="btn btn--ghost btn--sm" href="tel:+48797355506" data-phone-link><span>+48 797 355 506</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="sec sec--about" id="about" aria-labelledby="about-h">
+  <div class="sec__inner about">
+    <figure class="about__media">
+      <img src="assets/img/interior-1-sm.webp" width="564" height="394" loading="lazy" alt="Zam-Zam restorani zali" data-i18n-attr="alt:slide1Alt">
+    </figure>
+    <div class="about__text">
+      <p class="sec__kicker" data-i18n="about.kicker">Zam-Zam haqida</p>
+      <h2 class="sec__title" id="about-h" data-i18n="about.title">O‘zbek va tojik oshxonasi Varshavada</h2>
+      <p data-i18n="about.p1">Zam-Zam — Varshavadagi o‘zbek va tojik oshxonasi restorani. Yorug‘ zal, moviy-oq mozaikali tandir va milliy naqshlar mehmonlarni iliq muhitda kutib oladi.</p>
+      <ul class="facts-list">
+        <li><svg viewBox="0 0 33 45" aria-hidden="true"><path d="M16.5 2.5C8.8 2.5 2.6 8.6 2.6 16.3c0 9.6 11.2 21.4 12.9 23.2a1.4 1.4 0 0 0 2 0c1.7-1.8 12.9-13.6 12.9-23.2 0-7.7-6.2-13.8-13.9-13.8Z" fill="none" stroke="currentColor" stroke-width="3.6"/><circle cx="16.5" cy="16.4" r="5.6" fill="none" stroke="currentColor" stroke-width="3.4"/></svg><span data-setting="address">Popularna 26/U3, Warszawa</span></li>
+        <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19.2" fill="none" stroke="currentColor" stroke-width="3.6"/><path d="M22 10.5V22l7.5 6.2" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span data-i18n="daily">Har kuni</span> <span data-setting="hours">09:00 – 23:00</span></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRADITIONS ============ -->
+<section class="sec sec--traditions" aria-labelledby="trad-h">
+  <div class="sec__inner">
+    <header class="sec__head sec__head--center">
+      <p class="sec__kicker" data-i18n="trad.kicker">An’analar</p>
+      <h2 class="sec__title" id="trad-h" data-i18n="trad.title">O‘zbek va tojik dasturxoni</h2>
+    </header>
+    <div class="trad">
+      <article class="trad__card"><h3 data-i18n="trad.t1">Tandir</h3><p data-i18n="trad.d1">Loydan qurilgan pech: non va somsa uning issiq devorlarida pishadi.</p></article>
+      <article class="trad__card"><h3 data-i18n="trad.t2">Qozon</h3><p data-i18n="trad.d2">Og‘ir cho‘yan qozon — sekin pishiriladigan taomlar, jumladan osh uchun.</p></article>
+      <article class="trad__card"><h3 data-i18n="trad.t3">Dasturxon</h3><p data-i18n="trad.d3">Taomlar o‘rtaga qo‘yiladi va birga baham ko‘riladi; suhbat choy bilan boshlanadi.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="sec sec--gallery" id="gallery" aria-labelledby="gal-h" data-gallery-section>
+  <div class="sec__inner">
+    <header class="sec__head">
+      <p class="sec__kicker" data-i18n="gal.kicker">Fotogalereya</p>
+      <h2 class="sec__title" id="gal-h" data-i18n="gal.title">Restoran muhiti</h2>
+    </header>
+    <div class="gallery" data-gallery></div>
+    <p class="empty empty--inline" data-gallery-empty hidden data-i18n="gal.empty">Restoranning haqiqiy fotosuratlari tez orada qo‘shiladi.</p>
+  </div>
+</section>
+
+<!-- ============ EVENTS ============ -->
+<section class="sec sec--events" aria-labelledby="ev-h">
+  <div class="sec__inner events">
+    <div>
+      <p class="sec__kicker" data-i18n="ev.kicker">Oilaviy tadbirlar</p>
+      <h2 class="sec__title" id="ev-h" data-i18n="ev.title">Katta davralar uchun</h2>
+      <p data-i18n="ev.text">Tug‘ilgan kun, oilaviy uchrashuv yoki katta guruh uchun joy kerakmi? Sana, mehmonlar soni va istaklaringizni yozing — restoran siz bilan bog‘lanadi.</p>
+    </div>
+    <div class="events__cta">
+      <a class="btn btn--primary btn--sm" href="#reservation"><span data-i18n="ctaBook">Stol band qilish</span></a>
+      <a class="btn btn--ghost btn--sm" href="tel:+48797355506" data-phone-link><span>+48 797 355 506</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROMOTIONS ============ -->
+<section class="sec sec--promos" id="promotions" aria-labelledby="pr-h">
+  <div class="sec__inner">
+    <header class="sec__head">
+      <p class="sec__kicker" data-i18n="pr.kicker">Aksiyalar</p>
+      <h2 class="sec__title" id="pr-h" data-i18n="pr.title">Tasdiqlangan takliflar</h2>
+    </header>
+    <div class="promos" data-promos></div>
+    <p class="empty empty--inline" data-promos-empty hidden data-i18n="pr.empty">Hozircha faol aksiyalar yo‘q.</p>
+  </div>
+</section>
+
+<!-- ============ RESERVATION ============ -->
+<section class="sec sec--reserve" id="reservation" aria-labelledby="rs-h">
+  <div class="sec__inner reserve">
+    <div class="reserve__intro">
+      <p class="sec__kicker" data-i18n="rs.kicker">Rezervatsiya</p>
+      <h2 class="sec__title" id="rs-h" data-i18n="rs.title">Stol band qilish</h2>
+      <p data-i18n="rs.text">So‘rov yuboring — restoran uni tasdiqlaganidan keyin bron kuchga kiradi.</p>
+    </div>
+    <form class="form" data-reserve-form novalidate>
+      <div class="form__grid">
+        <label class="field"><span data-i18n="rs.name">Ism</span><input name="name" autocomplete="name" required minlength="2" maxlength="80"></label>
+        <label class="field"><span data-i18n="rs.phone">Telefon</span><input name="phone" type="tel" autocomplete="tel" required pattern="\+?[0-9 ()\-]{7,20}" placeholder="+48"></label>
+        <label class="field"><span data-i18n="rs.date">Sana</span><input name="date" type="date" required></label>
+        <label class="field"><span data-i18n="rs.time">Vaqt</span><input name="time" type="time" required step="900"></label>
+        <label class="field"><span data-i18n="rs.guests">Mehmonlar soni</span><input name="guests" type="number" min="1" max="40" value="2" required></label>
+        <label class="field"><span data-i18n="rs.email">Email (ixtiyoriy)</span><input name="email" type="email" autocomplete="email"></label>
+        <label class="field field--wide"><span data-i18n="rs.note">Izoh (ixtiyoriy)</span><textarea name="note" rows="3" maxlength="500"></textarea></label>
+        <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label class="check field--wide"><input type="checkbox" name="consent" required><span data-i18n="rs.consent">Ma’lumotlarim bron bo‘yicha bog‘lanish uchun ishlatilishiga roziman.</span></label>
+      </div>
+      <button class="btn btn--primary btn--sm" type="submit"><span data-i18n="rs.submit">So‘rov yuborish</span></button>
+      <p class="form__status" data-reserve-status role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ CONTACT / MAP ============ -->
+<section class="sec sec--contact" id="contact" aria-labelledby="ct-h">
+  <div class="sec__inner contact">
+    <div>
+      <p class="sec__kicker" data-i18n="ct.kicker">Manzil</p>
+      <h2 class="sec__title" id="ct-h" data-i18n="ct.title">Bizni qanday topish mumkin</h2>
+      <ul class="facts-list">
+        <li><svg viewBox="0 0 33 45" aria-hidden="true"><path d="M16.5 2.5C8.8 2.5 2.6 8.6 2.6 16.3c0 9.6 11.2 21.4 12.9 23.2a1.4 1.4 0 0 0 2 0c1.7-1.8 12.9-13.6 12.9-23.2 0-7.7-6.2-13.8-13.9-13.8Z" fill="none" stroke="currentColor" stroke-width="3.6"/><circle cx="16.5" cy="16.4" r="5.6" fill="none" stroke="currentColor" stroke-width="3.4"/></svg><a href="https://www.google.com/maps/search/?api=1&amp;query=Popularna+26%2FU3%2C+Warszawa" target="_blank" rel="noopener" data-setting="address">Popularna 26/U3, Warszawa</a></li>
+        <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9.6 4.5c.7-.4 1.6-.2 2 .5l2.6 4.4c.4.7.2 1.5-.4 2l-2.2 1.6c1.3 3 3.5 5.3 6.5 6.7l1.7-2.1c.5-.6 1.4-.8 2-.4l4.4 2.7c.7.4.9 1.3.5 2l-1.3 2.3c-.8 1.4-2.4 2.1-4 1.7C13.7 24.4 7.6 18.3 6 10.6c-.3-1.6.4-3.2 1.8-4z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/></svg><a href="tel:+48797355506" data-phone-link>+48 797 355 506</a></li>
+        <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19.2" fill="none" stroke="currentColor" stroke-width="3.6"/><path d="M22 10.5V22l7.5 6.2" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span data-i18n="daily">Har kuni</span> <span data-setting="hours">09:00 – 23:00</span></span></li>
+      </ul>
+      <a class="btn btn--ghost btn--sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=Popularna+26%2FU3%2C+Warszawa" target="_blank" rel="noopener"><span data-i18n="ct.route">Yo‘nalish olish</span></a>
+    </div>
+    <div class="map" data-map>
+      <button class="map__load" type="button" data-map-load><span data-i18n="ct.loadMap">Xaritani ko‘rsatish</span><small data-i18n="ct.mapNote">Google Maps yuklanadi</small></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec sec--faq" id="faq" aria-labelledby="faq-h">
+  <div class="sec__inner">
+    <header class="sec__head sec__head--center">
+      <p class="sec__kicker" data-i18n="faq.kicker">Savollar</p>
+      <h2 class="sec__title" id="faq-h" data-i18n="faq.title">Ko‘p beriladigan savollar</h2>
+    </header>
+    <div class="faq" data-faq></div>
+    <p class="empty empty--inline" data-faq-empty hidden data-i18n="faq.empty">Savollaringiz bo‘lsa, restoranga qo‘ng‘iroq qiling.</p>
+  </div>
+</section>
 </div>
+</main>
+
+<footer class="site-footer">
+  <div class="sec__inner footer">
+    <div class="footer__brand">
+      <img src="assets/img/favicon.svg" width="40" height="55" alt="">
+      <div><strong>ZAM-ZAM</strong><span>RESTAURANT</span></div>
+    </div>
+    <p data-i18n="kicker">O‘zbek va tojik oshxonasi</p>
+    <p><a href="tel:+48797355506" data-phone-link>+48 797 355 506</a> · <span data-setting="address">Popularna 26/U3, Warszawa</span></p>
+    <p class="footer__copy">© <span data-year>2026</span> Zam-Zam Restaurant</p>
+  </div>
+</footer>
+</div>
+<script src="assets/js/config.js" defer></script>
 <script src="assets/js/i18n.js" defer></script>
 <script src="assets/js/hero.js" defer></script>
+<script src="assets/js/sections.js" defer></script>
 </body>
 </html>
