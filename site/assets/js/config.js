@@ -4,5 +4,6 @@ window.ZZ_CONFIG = {
   supabaseUrl: "https://inuwdvsjacidjusvbbgu.supabase.co",
   supabaseKey: "sb_publishable_Uq4GjECRKyx2Z1wuHmeSLg_GAYVuN1V",
   currency: "zł",
-  mapQuery: "Popularna 26/U3, Warszawa"
+  mapQuery: "Zam Zam, Popularna 26, 02-473 Warszawa",
+  mapsUrl: "https://maps.app.goo.gl/6AKe9MaqHGo5ggys6"
 };

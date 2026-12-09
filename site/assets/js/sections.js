@@ -143,14 +143,22 @@
     });
   }
 
-  /* ---------- map facade (Google loads only on click) ---------- */
-  const mapBtn = $("[data-map-load]");
-  mapBtn?.addEventListener("click", () => {
-    const f = document.createElement("iframe");
-    f.src = `https://www.google.com/maps?q=${encodeURIComponent(C.mapQuery || "")}&output=embed`;
-    f.title = tr("ct.title"); f.loading = "lazy"; f.referrerPolicy = "no-referrer-when-downgrade";
-    mapBtn.replaceWith(f);
-  });
+  /* ---------- map: free Google embed (no API key), loaded when it scrolls near ---------- */
+  const mapBox = $("[data-map]");
+  if (mapBox) {
+    const loadMap = () => {
+      if (mapBox.querySelector("iframe")) return;
+      const f = document.createElement("iframe");
+      f.src = `https://www.google.com/maps?q=${encodeURIComponent(C.mapQuery || "")}&hl=${lang() === "uz" ? "uz" : lang()}&z=16&output=embed`;
+      f.title = tr("ct.title"); f.loading = "lazy"; f.referrerPolicy = "no-referrer-when-downgrade"; f.allowFullscreen = true;
+      f.addEventListener("load", () => mapBox.classList.add("is-loaded"));
+      mapBox.appendChild(f);
+    };
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { loadMap(); io.disconnect(); } }, { rootMargin: "400px" });
+      io.observe(mapBox);
+    } else loadMap();
+  }
 
   document.querySelectorAll("[data-year]").forEach(el => el.textContent = new Date().getFullYear());
   document.addEventListener("zz:lang", renderAll);
