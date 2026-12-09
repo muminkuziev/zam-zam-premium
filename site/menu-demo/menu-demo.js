@@ -36,7 +36,7 @@
       <h2 class="cat__title" id="h-${c.id}">${esc(c.name)} <small>${list.length} ta taom</small></h2>
       <div class="grid">${list.map((d, i) => `
         <button class="card reveal" style="--i:${i % 4}" type="button" data-dish="${d.id}" data-search-text="${esc((d.name + " " + d.desc + " " + d.ing.join(" ")).toLowerCase())}">
-          <span class="card__media"><img data-src="${img(d, 640)}" data-srcset="${srcset(d)}" sizes="(min-width:1100px) 300px, (min-width:700px) 31vw, 46vw" alt="${esc(d.name)}" decoding="async">
+          <span class="card__media"><img src="${img(d, 640)}" srcset="${srcset(d)}" loading="lazy" sizes="(min-width:1100px) 300px, (min-width:700px) 31vw, 46vw" alt="${esc(d.name)}" decoding="async">
             ${d.tags[0] ? `<span class="card__tag">${esc(d.tags[0])}</span>` : ""}</span>
           <span class="card__body">
             <span class="card__name">${esc(d.name)}</span>
@@ -52,13 +52,11 @@
     .map(p => `<li><a href="${p.page}" target="_blank" rel="noopener">${esc(p.name)}</a> / Unsplash</li>`).join("");
 
   /* ---------- lazy images + card reveal ---------- */
+  $$(".card img").forEach(im => im.complete && im.naturalWidth ? im.classList.add("is-loaded") : im.addEventListener("load", () => im.classList.add("is-loaded"), { once: true }));
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
-    const card = e.target, im = $("img", card);
-    if (im.dataset.src) { im.srcset = im.dataset.srcset; im.src = im.dataset.src; delete im.dataset.src; }
-    im.complete && im.naturalWidth ? im.classList.add("is-loaded") : im.addEventListener("load", () => im.classList.add("is-loaded"), { once: true });
-    card.classList.add("in"); io.unobserve(card);
-  }), { root: scroller, rootMargin: "200px 0px" });
+    e.target.classList.add("in"); io.unobserve(e.target);
+  }), { root: scroller, rootMargin: "120px 0px" });
   $$(".card").forEach(c => io.observe(c));
 
   /* ---------- open / close full-screen menu ---------- */
