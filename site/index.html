@@ -243,21 +243,10 @@
       <h2 class="sec__title" id="rs-h" data-i18n="rs.title">Stol band qilish</h2>
       <p data-i18n="rs.text">So‘rov yuboring — restoran uni tasdiqlaganidan keyin bron kuchga kiradi.</p>
     </div>
-    <form class="form" data-reserve-form novalidate>
-      <div class="form__grid">
-        <label class="field"><span data-i18n="rs.name">Ism</span><input name="name" autocomplete="name" required minlength="2" maxlength="80"></label>
-        <label class="field"><span data-i18n="rs.phone">Telefon</span><input name="phone" type="tel" autocomplete="tel" required pattern="\+?[0-9 \(\)\-]{7,20}" placeholder="+48"></label>
-        <label class="field"><span data-i18n="rs.date">Sana</span><input name="date" type="date" required></label>
-        <label class="field"><span data-i18n="rs.time">Vaqt</span><input name="time" type="time" required step="900"></label>
-        <label class="field"><span data-i18n="rs.guests">Mehmonlar soni</span><input name="guests" type="number" min="1" max="40" value="2" required></label>
-        <label class="field"><span data-i18n="rs.email">Email (ixtiyoriy)</span><input name="email" type="email" autocomplete="email"></label>
-        <label class="field field--wide"><span data-i18n="rs.note">Izoh (ixtiyoriy)</span><textarea name="note" rows="3" maxlength="500"></textarea></label>
-        <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-        <label class="check field--wide"><input type="checkbox" name="consent" required><span data-i18n="rs.consent">Ma’lumotlarim bron bo‘yicha bog‘lanish uchun ishlatilishiga roziman.</span></label>
-      </div>
-      <button class="btn btn--primary btn--sm" type="submit"><span data-i18n="rs.submit">So‘rov yuborish</span></button>
-      <p class="form__status" data-reserve-status role="status" aria-live="polite"></p>
-    </form>
+    <div class="reserve__cta">
+      <button class="btn btn--primary btn--sm" type="button" data-open-reserve aria-haspopup="dialog"><span data-i18n="ctaBook">Stol band qilish</span></button>
+      <a class="btn btn--ghost btn--sm" href="tel:+48505506904" data-phone-link><span>+48 505 506 904</span></a>
+    </div>
   </div>
 </section>
 
@@ -315,6 +304,28 @@
   </div>
 </footer>
 </div>
+<dialog class="sheet" data-reserve-dlg aria-labelledby="rs-dlg-h">
+  <div class="sheet__head">
+    <span class="sheet__grab" aria-hidden="true"></span>
+    <h2 class="sheet__title" id="rs-dlg-h" data-i18n="rs.title">Stol band qilish</h2>
+    <button class="sheet__close" type="button" data-close-reserve aria-label="Yopish" data-i18n-attr="aria-label:close">×</button>
+  </div>
+  <form class="form" data-reserve-form novalidate>
+      <div class="form__grid">
+        <label class="field"><span data-i18n="rs.name">Ism</span><input name="name" autocomplete="name" required minlength="2" maxlength="80"></label>
+        <label class="field"><span data-i18n="rs.phone">Telefon</span><input name="phone" type="tel" autocomplete="tel" required pattern="\+?[0-9 \(\)\-]{7,20}" placeholder="+48"></label>
+        <label class="field"><span data-i18n="rs.date">Sana</span><input name="date" type="date" required></label>
+        <label class="field"><span data-i18n="rs.time">Vaqt</span><input name="time" type="time" required step="900"></label>
+        <label class="field"><span data-i18n="rs.guests">Mehmonlar soni</span><input name="guests" type="number" min="1" max="40" value="2" required></label>
+        <label class="field"><span data-i18n="rs.email">Email (ixtiyoriy)</span><input name="email" type="email" autocomplete="email"></label>
+        <label class="field field--wide"><span data-i18n="rs.note">Izoh (ixtiyoriy)</span><textarea name="note" rows="3" maxlength="500"></textarea></label>
+        <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label class="check field--wide"><input type="checkbox" name="consent" required><span data-i18n="rs.consent">Ma’lumotlarim bron bo‘yicha bog‘lanish uchun ishlatilishiga roziman.</span></label>
+      </div>
+      <button class="btn btn--primary btn--sm" type="submit"><span data-i18n="rs.submit">So‘rov yuborish</span></button>
+      <p class="form__status" data-reserve-status role="status" aria-live="polite"></p>
+  </form>
+</dialog>
 <script src="assets/js/config.js" defer></script>
 <script src="assets/js/i18n.js" defer></script>
 <script src="assets/js/hero.js" defer></script>

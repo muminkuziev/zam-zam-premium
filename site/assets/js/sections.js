@@ -117,6 +117,28 @@
     renderAll(); renderSettings();
   }
 
+  /* ---------- reservation sheet (closed until "Stol band qilish") ---------- */
+  const dlg = $("[data-reserve-dlg]");
+  let opener = null;
+  function openReserve(from) {
+    if (!dlg || dlg.open) return;
+    opener = from || document.activeElement;
+    document.body.classList.add("sheet-open");
+    dlg.showModal();
+    // desktop: jump into the first field; touch: don't pop the keyboard up immediately
+    setTimeout(() => (matchMedia("(pointer:fine)").matches ? dlg.querySelector("input[name=name]") : dlg.querySelector("[data-close-reserve]"))?.focus({ preventScroll: true }), 60);
+  }
+  dlg?.addEventListener("close", () => { document.body.classList.remove("sheet-open"); opener?.focus?.(); });
+  dlg?.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  $("[data-close-reserve]")?.addEventListener("click", () => dlg.close());
+  document.addEventListener("click", e => {
+    const t = e.target.closest('[data-open-reserve], a[href="#reservation"]');
+    if (!t || !dlg) return;
+    e.preventDefault(); openReserve(t);
+  });
+  if (location.hash === "#reservation") addEventListener("load", () => openReserve());
+  window.ZZ_openReserve = openReserve;
+
   /* ---------- reservation ---------- */
   const form = $("[data-reserve-form]");
   if (form) {
