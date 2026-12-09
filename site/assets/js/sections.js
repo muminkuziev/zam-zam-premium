@@ -150,7 +150,7 @@
       if (mapBox.querySelector("iframe")) return;
       const f = document.createElement("iframe");
       f.src = `https://www.google.com/maps?q=${encodeURIComponent(C.mapQuery || "")}&hl=${lang() === "uz" ? "uz" : lang()}&z=16&output=embed`;
-      f.title = tr("ct.title"); f.loading = "lazy"; f.referrerPolicy = "no-referrer-when-downgrade"; f.allowFullscreen = true;
+      f.title = tr("ct.title"); f.referrerPolicy = "no-referrer-when-downgrade"; f.allowFullscreen = true;
       f.addEventListener("load", () => mapBox.classList.add("is-loaded"));
       mapBox.appendChild(f);
     };
