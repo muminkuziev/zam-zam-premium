@@ -1,0 +1,16 @@
+# Render Blueprint — Zam-Zam Premium (Free static site, auto-deploy from main)
+services:
+  - type: web
+    runtime: static
+    name: zam-zam-premium
+    branch: main
+    autoDeploy: true
+    buildCommand: ""
+    staticPublishPath: ./site
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=604800
