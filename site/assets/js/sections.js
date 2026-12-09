@@ -157,7 +157,9 @@
     if ("IntersectionObserver" in window) {
       const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { loadMap(); io.disconnect(); } }, { rootMargin: "400px" });
       io.observe(mapBox);
-    } else loadMap();
+    }
+    // fallback: also load shortly after the page is idle (some views never report intersection)
+    addEventListener("load", () => setTimeout(loadMap, 2500));
   }
 
   document.querySelectorAll("[data-year]").forEach(el => el.textContent = new Date().getFullYear());
