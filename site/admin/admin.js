@@ -47,7 +47,8 @@ async function boot() {
   const { data: isAdmin } = await sb.rpc("is_admin");
   if (!isAdmin) { $("[data-denied]").hidden = false; return; }
   $("[data-app]").hidden = false;
-  show("reservations");
+  startOrdersLive();
+  show("orders");
 }
 $("[data-login-form]").addEventListener("submit", async e => {
   e.preventDefault(); const f = e.target, m = $("[data-login-msg]");
@@ -67,11 +68,13 @@ $("[data-logout]").addEventListener("click", async () => { await sb.auth.signOut
 
 /* ---------- tabs ---------- */
 $("[data-tabs]").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) show(b.dataset.tab); });
-let current = "reservations";
+let current = "orders";
 async function show(tab) {
   current = tab;
   document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
   const { data } = await sb.from("menu_categories").select("id,name").order("sort"); cats = data || [];
+  if (tab === "orders") return renderOrders();
+  if (tab === "dining_tables") return renderTables();
   if (tab === "reservations") return renderReservations();
   if (tab === "site_settings") return renderSettings();
   return renderTable(tab);
@@ -185,9 +188,100 @@ async function renderSettings() {
   });
 }
 
+/* ---------- table orders (QR) — live via Supabase Realtime ---------- */
+const OST = { new: "Yangi", preparing: "Tayyorlanmoqda", served: "Berildi", cancelled: "Bekor qilingan" };
+const money = n => `${Number(n).toFixed(2).replace(/\.00$/, "")} zł`;
+const hhmm = d => new Date(d).toLocaleTimeString("uz-UZ", { hour: "2-digit", minute: "2-digit", hour12: false });
+const ago = d => { const m = Math.round((Date.now() - new Date(d)) / 60000); return m < 1 ? "hozir" : m < 60 ? `${m} daq oldin` : `${Math.floor(m / 60)} soat ${m % 60} daq oldin`; };
+let soundOn = localStorage.getItem("zz_sound") !== "0", audioCtx = null, newCount = 0, liveState = "…";
+function beep() {
+  if (!soundOn) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    [0, 0.22, 0.44].forEach((t, i) => { const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.frequency.value = [880, 1175, 1568][i]; o.connect(g); g.connect(audioCtx.destination);
+      g.gain.setValueAtTime(0.0001, audioCtx.currentTime + t); g.gain.exponentialRampToValueAtTime(0.3, audioCtx.currentTime + t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + t + 0.2); o.start(audioCtx.currentTime + t); o.stop(audioCtx.currentTime + t + 0.22); });
+  } catch {}
+}
+async function countNew() {
+  const { count } = await sb.from("orders").select("id", { count: "exact", head: true }).eq("status", "new");
+  newCount = count || 0; $("[data-new-orders]").textContent = newCount || "";
+  document.title = (newCount ? `(${newCount}) Yangi buyurtma · ` : "") + "Zam-Zam — Admin panel";
+}
+let liveCh = null;
+function startOrdersLive() {
+  if (liveCh) return;
+  countNew();
+  liveCh = sb.channel("orders-live")
+    .on("postgres_changes", { event: "*", schema: "public", table: "orders" }, p => {
+      if (p.eventType === "INSERT") { beep(); flash(`Yangi buyurtma — Stol ${p.new.table_no}`); }
+      countNew();
+      if (current === "orders") renderOrders();
+    })
+    .subscribe(s => { liveState = s; const el = $("[data-live]"); if (el) el.dataset.state = s; });
+  setInterval(() => { if (current === "orders") document.querySelectorAll("[data-ago]").forEach(el => el.textContent = ago(el.dataset.ago)); }, 30000);
+  // Fallback if the realtime socket drops (sleeping tablet etc.): refresh every 60 s.
+  setInterval(() => { countNew(); if (current === "orders" && liveState !== "SUBSCRIBED") renderOrders(); }, 60000);
+}
+function flash(msg) {
+  let el = $("[data-flash]");
+  if (!el) { el = document.createElement("div"); el.className = "flash"; el.dataset.flash = ""; document.body.append(el); }
+  el.textContent = msg; el.classList.add("on"); clearTimeout(flash.t); flash.t = setTimeout(() => el.classList.remove("on"), 5000);
+}
+async function renderOrders() {
+  const filter = panel().dataset.ofilter || "active";
+  let q = sb.from("orders").select("*").order("created_at", { ascending: filter === "active" }).limit(200);
+  if (filter === "active") q = q.in("status", ["new", "preparing"]);
+  if (filter === "today") { const d = new Date(); d.setHours(0, 0, 0, 0); q = q.gte("created_at", d.toISOString()); }
+  const { data, error } = await q;
+  if (current !== "orders") return;
+  const sumToday = filter === "today" && data ? data.filter(o => o.status !== "cancelled").reduce((a, o) => a + Number(o.total_pln), 0) : null;
+  panel().innerHTML = `<div class="head"><h2>Stol buyurtmalari <span class="live" data-live data-state="${liveState}" title="Jonli yangilanish">jonli</span></h2><div class="row">
+    ${[["active", "Faol"], ["today", "Bugun"], ["all", "Hammasi"]].map(([k, l]) => `<button class="btn btn--sm ${k === filter ? "" : "btn--ghost"}" data-ofilter="${k}">${l}</button>`).join("")}
+    <button class="btn btn--sm btn--ghost" data-sound>${soundOn ? "🔔 Ovoz yoniq" : "🔕 Ovoz o‘chiq"}</button></div></div>
+    ${sumToday !== null ? `<p class="hint">Bugun: ${data.length} ta buyurtma · ${money(sumToday)} (bekor qilinganlarsiz)</p>` : ""}
+    ${error ? `<p class="msg err">${esc(error.message)}</p>` : !data.length ? `<p class="empty">${filter === "active" ? "Hozircha faol buyurtma yo‘q. Yangi buyurtma kelganda shu yerda paydo bo‘ladi va ovoz chiqadi." : "Buyurtmalar yo‘q."}</p>` :
+    `<div class="orders">${data.map(o => `<article class="order order--${o.status}">
+      <header><span class="order__table">Stol ${o.table_no}</span><span class="pill pill--o-${o.status}">${OST[o.status]}</span></header>
+      <p class="order__time"><b>${hhmm(o.created_at)}</b> · <span data-ago="${o.created_at}">${ago(o.created_at)}</span>${filter !== "active" ? ` · ${new Date(o.created_at).toLocaleDateString("uz-UZ")}` : ""}</p>
+      <ul class="order__items">${o.items.map(i => `<li><b>${i.qty}×</b> ${esc(i.name)}${i.unit ? ` <small>(${esc(i.unit)})</small>` : ""}<span>${money(i.price * i.qty)}</span></li>`).join("")}</ul>
+      ${o.note ? `<p class="order__note">💬 ${esc(o.note)}</p>` : ""}
+      <p class="order__total">Jami <b>${money(o.total_pln)}</b></p>
+      <div class="row">${o.status === "new" ? `<button class="btn btn--sm" data-ost="preparing" data-id="${o.id}">Qabul qilish → tayyorlash</button>` : ""}
+        ${o.status === "preparing" ? `<button class="btn btn--sm" data-ost="served" data-id="${o.id}">Berildi</button>` : ""}
+        ${["new", "preparing"].includes(o.status) ? `<button class="btn btn--sm btn--danger" data-ost="cancelled" data-id="${o.id}">Bekor qilish</button>` : ""}</div>
+    </article>`).join("")}</div>`}`;
+}
+
+/* ---------- dining tables + QR links ---------- */
+async function renderTables() {
+  const { data, error } = await sb.from("dining_tables").select("*").order("no");
+  const base = new URL("../menu/", location.href).href;
+  panel().innerHTML = `<div class="head"><h2>Stollar va QR kodlar</h2></div>
+    <p class="hint">Har bir stolning QR kodi shu havolani ochadi. Stolni “o‘chirsangiz” uning QR kodi orqali buyurtma berib bo‘lmaydi.</p>
+    ${error ? `<p class="msg err">${esc(error.message)}</p>` : `<div style="overflow-x:auto"><table><thead><tr><th>Stol</th><th>QR havola</th><th>Holat</th><th></th></tr></thead><tbody>
+    ${data.map(t => `<tr><td><b>Stol ${t.no}</b></td><td><a href="${base}?t=${encodeURIComponent(t.token)}" target="_blank" rel="noopener"><small>${esc(base)}?t=${esc(t.token)}</small></a></td>
+      <td>${t.is_active ? `<span class="pill pill--confirmed">Faol</span>` : `<span class="pill pill--off">O‘chirilgan</span>`}</td>
+      <td><button class="btn btn--sm btn--ghost" data-tbl="${t.no}" data-on="${!t.is_active}">${t.is_active ? "O‘chirish" : "Yoqish"}</button></td></tr>`).join("")}
+    </tbody></table></div>`}`;
+}
+
 /* ---------- panel actions ---------- */
 document.addEventListener("click", async e => {
   const b = e.target.closest("button"); if (!b || !panel().contains(b)) return;
+  if (b.dataset.ofilter) { panel().dataset.ofilter = b.dataset.ofilter; return renderOrders(); }
+  if (b.hasAttribute("data-sound")) { soundOn = !soundOn; localStorage.setItem("zz_sound", soundOn ? "1" : "0"); if (soundOn) beep(); return renderOrders(); }
+  if (b.dataset.ost) {
+    if (b.dataset.ost === "cancelled" && !confirm("Buyurtma bekor qilinsinmi?")) return;
+    b.disabled = true;
+    const { error } = await sb.from("orders").update({ status: b.dataset.ost }).eq("id", b.dataset.id);
+    if (error) alert(error.message); countNew(); return renderOrders();
+  }
+  if (b.dataset.tbl) {
+    const { error } = await sb.from("dining_tables").update({ is_active: b.dataset.on === "true" }).eq("no", Number(b.dataset.tbl));
+    if (error) alert(error.message); return renderTables();
+  }
   if (b.dataset.filter) { panel().dataset.filter = b.dataset.filter; return renderReservations(); }
   if (b.hasAttribute("data-refresh")) return renderReservations();
   if (b.dataset.st) {

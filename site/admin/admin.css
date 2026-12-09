@@ -46,3 +46,28 @@ td img{width:56px;height:56px;object-fit:cover;border-radius:8px}
 .dlg h2{margin-bottom:14px}
 .lang-tag{font-size:11px;color:#5A7685;font-weight:700}
 @media (max-width:700px){.grid4{grid-template-columns:1fr} .hide-sm{display:none}}
+/* table orders */
+.orders{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.order{border:1.5px solid #E3E8EA;border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.order--new{border-color:#F59E0B;box-shadow:0 0 0 3px #FEF3C7;animation:newOrder 1.2s ease 2}
+.order--preparing{border-color:#93C5FD}
+.order--served,.order--cancelled{opacity:.75}
+@keyframes newOrder{50%{box-shadow:0 0 0 7px #FDE68A}}
+.order header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.order__table{font-size:22px;font-weight:800;color:var(--zz-teal-dark)}
+.order__time{margin:0;font-size:13px;color:#5A7685}
+.order__items{list-style:none;margin:0;padding:0;font-size:15px}
+.order__items li{display:flex;gap:6px;padding:4px 0;border-bottom:1px dashed #EDF1F2}
+.order__items li span{margin-left:auto;color:#5A7685;white-space:nowrap}
+.order__items small{color:#5A7685}
+.order__note{margin:0;padding:8px 10px;border-radius:10px;background:#FFF7E6;font-size:14px}
+.order__total{margin:0;display:flex;justify-content:space-between;font-size:15px}
+.order__total b{font-size:18px}
+.pill--o-new{background:#FEF3C7;color:#92400E}.pill--o-preparing{background:#DBEAFE;color:#1E40AF}
+.pill--o-served{background:#D1FAE5;color:#065F46}.pill--o-cancelled{background:#FEE2E2;color:#991B1B}
+.live{display:inline-flex;align-items:center;gap:5px;margin-left:8px;font-size:12px;font-weight:600;color:#5A7685;vertical-align:middle}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#9CA3AF}
+.live[data-state="SUBSCRIBED"]::before{background:#10B981;box-shadow:0 0 0 3px #D1FAE5}
+.flash{position:fixed;z-index:50;left:50%;top:16px;transform:translate(-50%,-80px);padding:12px 20px;border-radius:12px;background:#F59E0B;color:#fff;font-weight:700;
+  box-shadow:0 10px 30px rgba(0,0,0,.2);transition:transform .3s}
+.flash.on{transform:translate(-50%,0)}
